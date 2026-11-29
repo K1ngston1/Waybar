@@ -1,0 +1,147 @@
+
+{
+    "layer": "top",
+    "position": "top",
+    "height": 42,
+    "spacing": 6,
+    "margin-top": 8,
+    "margin-left": 10,
+    "margin-right": 10,
+
+    "modules-left": [
+        "custom/launcher",
+        "sway/workspaces",
+        "sway/mode",
+        "sway/window"
+    ],
+
+    "modules-center": [
+        "clock"
+    ],
+
+    "modules-right": [
+        "cpu",
+        "memory",
+        "temperature",
+        "network",
+        "pulseaudio",
+        "battery",
+        "tray",
+        "custom/power"
+    ],
+
+    "custom/launcher": {
+        "format": "󰣇",
+        "tooltip": false,
+        "on-click": "wofi --show drun"
+    },
+
+    "sway/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "format": "{name}",
+        "format-icons": {
+            "focused": "",
+            "default": "",
+            "urgent": ""
+        }
+    },
+
+    "sway/mode": {
+        "format": " {}",
+        "tooltip": false
+    },
+
+    "sway/window": {
+        "format": "󰣆 {}",
+        "max-length": 35,
+        "tooltip": false
+    },
+
+    "clock": {
+        "format": "󰥔  {:%H:%M    %d/%m/%Y}",
+        "format-alt": "󰃭  {:%A, %d %B %Y}",
+        "tooltip": true,
+        "tooltip-format": "<big>{:%A, %d %B %Y}</big>\n<tt>{calendar}</tt>"
+    },
+
+    "cpu": {
+        "interval": 3,
+        "format": "  {usage}%",
+        "tooltip": true
+    },
+
+    "memory": {
+        "interval": 3,
+        "format": "󰍛  {percentage}%",
+        "tooltip": true
+    },
+
+    "temperature": {
+    "critical-threshold": 80,
+    "interval": 2,
+    "format": "  {temperatureC}°C",
+    "format-critical": "  {temperatureC}°C",
+    "tooltip": true,
+    "on-click": "python3 /home/kingstn/.config/waybar/scripts/temperature.py"
+},
+
+    "network": {
+        "interval": 3,
+        "format-wifi": "󰖩  {signalStrength}%",
+        "format-ethernet": "󰈀  Connected",
+        "format-disconnected": "󰖪  Offline",
+        "tooltip-format": "{ifname}: {ipaddr}",
+        "on-click": "kitty -e nmtui"
+    },
+
+    "pulseaudio": {
+        "scroll-step": 5,
+        "format": "{icon}  {volume}%",
+        "format-muted": "󰝟  Muted",
+        "format-icons": {
+            "default": [
+                "󰕿",
+                "󰖀",
+                "󰕾"
+            ]
+        },
+        "on-click": "pavucontrol",
+        "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle"
+    },
+
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon}  {capacity}%",
+        "format-charging": "󰂄  {capacity}%",
+        "format-icons": [
+            "󰂎",
+            "󰁺",
+            "󰁻",
+            "󰁼",
+            "󰁽",
+            "󰁾",
+            "󰁿",
+            "󰂀",
+            "󰂁",
+            "󰂂",
+            "󰁹"
+        ],
+        "tooltip": true
+    },
+
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8
+    },
+
+    "custom/power": {
+        "format": "󰐥",
+        "tooltip": true,
+        "tooltip-format": "Exit Sway",
+        "on-click": "swaymsg exit"
+    }
+}
