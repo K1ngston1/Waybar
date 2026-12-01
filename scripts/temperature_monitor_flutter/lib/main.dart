@@ -2,7 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:temperature_monitor_flutter/%20presentation/screens/dashboard_screen.dart';
+
+import 'presentation/screens/dashboard_screen.dart';
 
 import 'core/theme/app_theme.dart';
 import 'data/services/linux_sensor_service.dart';
